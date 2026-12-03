@@ -23,18 +23,23 @@ class MyMap{
 
     set(key: number, value: string): void{
         const index = this.hash(key);
-        this.buckets[index] = new MyNode(key, value);
-        if(this.buckets[index] !== null){
+        const newNode = new MyNode(key, value);
+        
+        if(this.buckets[index] === null){
+            this.buckets[index] = newNode;
+        }else{
             let currentNode = this.buckets[index];
             while(currentNode.next !== null){
                 currentNode = currentNode.next;
             }
+            currentNode.next = newNode;
         }
     }
 
     get(key:number): void | string{
         const index = this.hash(key);
         let currentNode = this.buckets[index];
+        
         while(currentNode !== null){
             if(currentNode.key === key){
                 return currentNode.value;
@@ -44,16 +49,27 @@ class MyMap{
         return undefined;
     }
 
-    delete(key: number): void{
-        const index = this.hash(key);
-        let currentNode = this.buckets[index];
-        while(currentNode !== null){
-            if(currentNode.key === key){
-                currentNode.value = '';
-                return;
+delete(key: number): void {
+    const index = this.hash(key);
+
+    let currentNode = this.buckets[index];
+    let prev: MyNode | null = null;
+
+    while (currentNode !== null) {
+        if (currentNode.key === key) {
+            if (prev === null) {
+                this.buckets[index] = currentNode.next;
+            } else {
+                prev.next = currentNode.next;
             }
+
+            return;
         }
+
+        prev = currentNode;
+        currentNode = currentNode.next;
     }
+}
 
     clear(): void{
         this.buckets = new Array(this.bucketsCount).fill(null);
