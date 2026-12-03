@@ -1,26 +1,63 @@
+class MyNode {
+  key: number;
+  value: string;
+  next: MyNode | null = null;
+
+  constructor(key: number, value: string) {
+    this.key = key;
+    this.value = value;
+  }
+}
+
 class MyMap{
-    backet: Record<number, string> = {};
-    hash: Record<number, string> = {};
-    constructor(backet?: {}, hash?: {}){    
-        this.backet = backet ?? {};
-        this.hash = hash ?? {};
+    private buckets: (MyNode | null)[] = [];
+    private bucketsCount = 16;
+   
+    constructor() {
+    this.buckets = new Array(this.bucketsCount).fill(null);
     }
 
-    set(key: number, value: string){
-        return this.backet[key] = value
+    private hash(key: number): number {
+        return key % this.bucketsCount;
     }
 
-    get(key: number){
-        return this.backet[key]
+    set(key: number, value: string): void{
+        const index = this.hash(key);
+        this.buckets[index] = new MyNode(key, value);
+        if(this.buckets[index] !== null){
+            let currentNode = this.buckets[index];
+            while(currentNode.next !== null){
+                currentNode = currentNode.next;
+            }
+        }
     }
 
-    delete(key: number){
-        delete this.backet[key]
+    get(key:number): void | string{
+        const index = this.hash(key);
+        let currentNode = this.buckets[index];
+        while(currentNode !== null){
+            if(currentNode.key === key){
+                return currentNode.value;
+            }
+            currentNode = currentNode.next;
+        }
+        return undefined;
     }
-    clear(){
-        this.backet = {}
+
+    delete(key: number): void{
+        const index = this.hash(key);
+        let currentNode = this.buckets[index];
+        while(currentNode !== null){
+            if(currentNode.key === key){
+                currentNode.value = '';
+                return;
+            }
+        }
+    }
+
+    clear(): void{
+        this.buckets = new Array(this.bucketsCount).fill(null);
     }
 }
 
 const us1 = new MyMap();
-const us2 = new MyMap({ 1: 'a' });
