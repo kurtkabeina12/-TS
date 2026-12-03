@@ -21,20 +21,34 @@ class MyMap{
         return key % this.bucketsCount;
     }
 
-    set(key: number, value: string): void{
-        const index = this.hash(key);
-        const newNode = new MyNode(key, value);
-        
-        if(this.buckets[index] === null){
-            this.buckets[index] = newNode;
-        }else{
-            let currentNode = this.buckets[index];
-            while(currentNode.next !== null){
-                currentNode = currentNode.next;
-            }
-            currentNode.next = newNode;
-        }
+set(key: number, value: string): void {
+    const index = this.hash(key);
+    const newNode = new MyNode(key, value);
+
+    // Если бакет пустой
+    if (this.buckets[index] === null) {
+        this.buckets[index] = newNode;
+        return;
     }
+
+    // Начинаем с первого узла
+    let currentNode = this.buckets[index];
+
+    while (true) {
+        // Если ключ уже существует — обновляем значение
+        if (currentNode.key === key) {
+            currentNode.value = value;
+            return;
+        }
+
+        if (currentNode.next === null) {
+            currentNode.next = newNode;
+            return;
+        }
+
+        currentNode = currentNode.next;
+    }
+}
 
     get(key:number): void | string{
         const index = this.hash(key);
