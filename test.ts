@@ -1,20 +1,20 @@
-abstract class Logger{
-    abstract log(msg: string):void;
-    
-    printDate():void{
-        this.log(new Date().toISOString());
-    }
-
+interface IForm {
+    name: string;
+    password: string;
 }
 
-class MyLogger extends Logger{
-    logWithDate(msg: string):void{
-        this.printDate();
-        this.log(msg);
-    }
-
-    log(msg: string): void {
-        console.log(msg);
-    }
+const form: IForm = {
+    name: 'Вася',
+    password: '123'
 }
 
+type Validation<T> = {
+    [K in keyof T]: {
+        isValid: true;
+    }
+    |
+    {
+        isValid: false;
+        errorMessage: string;
+    }
+}
