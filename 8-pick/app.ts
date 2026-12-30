@@ -4,8 +4,8 @@ const user = {
   skills: ['typescript', 'javascript']
 }
 
-function pickObjectKeys<T, K extends keyof T>(obj: T, objParam: K[]){
-    let newObj = {};
+function pickObjectKeys<T, K extends keyof T>(obj: T, objParam: K[]): Pick<T, K>{
+    let newObj = {} as Pick<T, K>;
     objParam.forEach((item) => {
         newObj[item] = obj[item]
     })
